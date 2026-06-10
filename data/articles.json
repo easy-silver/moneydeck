@@ -1,0 +1,49 @@
+{
+  "articles": [
+    {
+      "id": "article_gdp_001",
+      "title": "한국 GDP 성장률 전망 1.8% → 1.2% 하향",
+      "summary": "수출 둔화와 내수 위축으로 올해 성장 목표 달성이 어려울 전망. 한국은행은 민간소비 회복이 관건이라고 진단했다.",
+      "published_at": "2025-06-02",
+      "difficulty": "beginner",
+      "category": "macro",
+      "concepts": ["gdp"],
+      "quest_ids": ["quest_gdp_001"],
+      "reading_time_sec": 120
+    }
+  ,
+    {
+      "id": "article_base_rate_001",
+      "title": "한국은행, 기준금리 0.25%p 인상… 3.50%로 결정",
+      "summary": "금융통화위원회가 고물가 대응을 위해 기준금리를 추가 인상했다. 시장에서는 추가 인상 가능성을 놓고 의견이 엇갈리고 있다.",
+      "published_at": "2025-06-02",
+      "difficulty": "beginner",
+      "category": "macro",
+      "concepts": ["base_rate", "interest_rate", "inflation"],
+      "quest_ids": ["quest_base_rate_001"],
+      "reading_time_sec": 90
+    },
+    {
+      "id": "article_inflation_001",
+      "title": "소비자물가 3개월 연속 3%대… 장바구니 물가 체감은 더 높아",
+      "summary": "통계청이 발표한 소비자물가지수가 전년 동월 대비 3.2% 상승했다. 식료품·에너지 가격 급등이 주도했으며, 서민들의 체감 물가는 공식 수치보다 높다는 지적이 나온다.",
+      "published_at": "2025-06-02",
+      "difficulty": "beginner",
+      "category": "macro",
+      "concepts": ["inflation", "base_rate", "consumption"],
+      "quest_ids": ["quest_inflation_001"],
+      "reading_time_sec": 90
+    },
+    {
+      "id": "article_money_supply_001",
+      "title": "한국은행 광의통화(M2) 증가율 둔화… 긴축 효과 본격화",
+      "summary": "한국은행이 발표한 통화 및 유동성 통계에 따르면 광의통화(M2) 증가율이 전년 대비 3.2%로 둔화됐다. 기준금리 인상 이후 대출이 줄고 예금이 늘면서 시중 유동성이 감소한 결과로 분석된다.",
+      "published_at": "2025-06-02",
+      "difficulty": "intermediate",
+      "category": "macro",
+      "concepts": ["money_supply", "base_rate", "inflation"],
+      "quest_ids": ["quest_money_supply_001"],
+      "reading_time_sec": 100
+    }
+  ]
+}

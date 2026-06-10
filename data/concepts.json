@@ -1,0 +1,211 @@
+[
+  {
+    "id": "gdp",
+    "name": "GDP",
+    "full_name": "국내총생산(Gross Domestic Product)",
+    "source_page": 17,
+    "definition": "일정 기간 동안 한 나라 안에서 생산된 재화와 서비스의 총가치",
+    "detail": "한 나라의 영역 내에서 가계, 기업, 정부 등 모든 경제주체가 일정 기간 동안 생산한 재화 및 서비스의 부가가치를 시장가격으로 합산한 것으로, 한 나라의 경제규모를 측정하는 대표적 지표다.",
+    "formula": "Y = C + I + G + (X - M)",
+    "analogy": "왕국이 1년 동안 만들어낸 모든 것의 합산 영수증",
+    "related_concepts": ["경제성장률", "gdp_deflator", "잠재GDP"],
+    "skill_tree": "macro_fundamentals",
+    "mastery_levels": [
+      { "level": 1, "label": "정의",        "unlock_xp": 0   },
+      { "level": 2, "label": "소비(C)",     "unlock_xp": 50  },
+      { "level": 3, "label": "투자(I)",     "unlock_xp": 120 },
+      { "level": 4, "label": "정부지출(G)", "unlock_xp": 200 },
+      { "level": 5, "label": "순수출(X-M)", "unlock_xp": 300 }
+    ]
+  },
+  {
+    "id": "interest_rate",
+    "name": "금리",
+    "full_name": "금리(Interest Rate)",
+    "source_page": 66,
+    "definition": "자금을 빌리거나 빌려주는 대가로 지급하는 이자의 비율",
+    "detail": "돈의 가격으로, 자금 수요자가 공급자에게 자금 사용의 대가로 지불하는 비율이다. 금리는 단기·장기, 명목·실질, 고정·변동 등 다양한 형태로 구분된다. 중앙은행이 결정하는 기준금리가 시중의 모든 금리에 영향을 미친다.",
+    "formula": "실질금리 = 명목금리 - 인플레이션율",
+    "analogy": "돈을 빌릴 때 내는 사용료. 금리가 높으면 돈을 빌리기 비싸고, 낮으면 싸다.",
+    "related_concepts": ["기준금리", "채권", "인플레이션"],
+    "skill_tree": "macro_fundamentals",
+    "mastery_levels": [
+      { "level": 1, "label": "금리 정의",        "unlock_xp": 0   },
+      { "level": 2, "label": "명목 vs 실질금리",  "unlock_xp": 80  },
+      { "level": 3, "label": "금리와 채권 관계",  "unlock_xp": 180 },
+      { "level": 4, "label": "금리와 환율 관계",  "unlock_xp": 280 },
+      { "level": 5, "label": "금리 파급 메커니즘","unlock_xp": 400 }
+    ]
+  },
+  {
+    "id": "base_rate",
+    "name": "기준금리",
+    "full_name": "기준금리(Base Rate / Policy Rate)",
+    "source_page": 69,
+    "definition": "한국은행 금융통화위원회에서 결정하는 정책금리로, 금융기관 간 환매조건부채권 매매 및 대기성 여수신 등 자금거래를 할 때 기준으로 적용되는 금리",
+    "detail": "중앙은행이 설정하는 금리로 시중의 모든 금리에 기준이 된다. 2008년 3월부터 한국은행은 정책금리의 실체를 '익일물 콜금리 목표'에서 기준금리로 변경하였다. 경기 과열 시 인상, 경기 침체 시 인하가 일반적 패턴이다.",
+    "formula": null,
+    "analogy": "경제의 온도조절기. 기준금리를 올리면 돈의 흐름이 느려지고(긴축), 내리면 빨라진다(완화).",
+    "related_concepts": ["금리", "통화정책", "인플레이션"],
+    "skill_tree": "macro_fundamentals",
+    "mastery_levels": [
+      { "level": 1, "label": "기준금리 정의",    "unlock_xp": 0   },
+      { "level": 2, "label": "결정 주체와 절차", "unlock_xp": 60  },
+      { "level": 3, "label": "인상·인하 효과",   "unlock_xp": 150 },
+      { "level": 4, "label": "경기와의 관계",    "unlock_xp": 260 },
+      { "level": 5, "label": "글로벌 금리 연동", "unlock_xp": 380 }
+    ]
+  },
+  {
+    "id": "inflation",
+    "name": "인플레이션",
+    "full_name": "인플레이션(Inflation)",
+    "source_page": 208,
+    "definition": "물가수준이 지속적으로 상승하는 현상",
+    "detail": "물가가 개별 상품의 가격을 평균하여 산출한 물가지수를 의미한다. 인플레이션은 물가상승 지속기간 및 상승폭, 재화의 질적 수준 향상 여부, 정부의 가격통제에 따른 암시장 가격 상승 여부와 같은 점을 고려할 때 언제 인플레이션이라고 정의할 것인가에 대해 이견이 있다. 통상 연 4~5% 정도의 물가상승률이 관측되면 일반적으로 인플레이션이 발생했다고 판단한다.",
+    "formula": "인플레이션율 = (금년 물가지수 - 전년 물가지수) / 전년 물가지수 × 100",
+    "analogy": "같은 돈으로 살 수 있는 것이 점점 줄어드는 현상. 돈의 가치가 녹아내린다.",
+    "related_concepts": ["금리", "기준금리", "소비자물가지수"],
+    "skill_tree": "macro_fundamentals",
+    "mastery_levels": [
+      { "level": 1, "label": "인플레이션 정의",      "unlock_xp": 0   },
+      { "level": 2, "label": "수요 견인 vs 비용 상승","unlock_xp": 70  },
+      { "level": 3, "label": "CPI와 측정 방법",      "unlock_xp": 160 },
+      { "level": 4, "label": "금리와의 관계",        "unlock_xp": 270 },
+      { "level": 5, "label": "하이퍼인플레이션",     "unlock_xp": 400 }
+    ]
+  },
+  {
+    "id": "exchange_rate",
+    "name": "환율",
+    "full_name": "환율(Exchange Rate)",
+    "source_page": 205,
+    "definition": "자국 통화와 외국 통화 간의 교환 비율",
+    "detail": "외환시장은 좁은 의미에서 외환의 수요와 공급이 연결되는 장소를 말하나, 넓은 의미에서는 이러한 장소적 개념뿐 아니라 다양한 외환거래가 정기적 또는 지속적으로 이루어지는 메커니즘을 포괄한다. 환율은 수출입 경쟁력, 물가, 외채 부담 등에 광범위한 영향을 미친다.",
+    "formula": "예: 1달러 = 1,300원 (원/달러 환율)",
+    "analogy": "나라마다 다른 화폐를 서로 바꿀 때의 교환 비율. 환율이 오르면 수출은 유리하고 수입은 비싸진다.",
+    "related_concepts": ["무역수지", "경상수지", "금리"],
+    "skill_tree": "macro_fundamentals",
+    "mastery_levels": [
+      { "level": 1, "label": "환율 정의",          "unlock_xp": 0   },
+      { "level": 2, "label": "환율 결정 요인",     "unlock_xp": 80  },
+      { "level": 3, "label": "수출·수입에 미치는 영향","unlock_xp": 190 },
+      { "level": 4, "label": "금리와 환율 연동",   "unlock_xp": 310 },
+      { "level": 5, "label": "환율 전쟁과 정책",   "unlock_xp": 450 }
+    ]
+  },
+  {
+    "id": "bond",
+    "name": "채권",
+    "full_name": "채권(Bond)",
+    "source_page": 334,
+    "definition": "민간기업이 비교적 장기로 불특정 다수로부터 설비투자 자금 등 거액의 자금을 조달하기 위하여 정해진 이자와 원금의 지급을 약속하면서 발행하는 증권",
+    "detail": "공모발행의 경우 인수기관인 증권사, 산업은행 등이 총액을 인수하여 발행하며 정보의 투명성 제고를 통한 투자자 보호를 위하여 증권신고서를 금융위원회에 제출하여야 한다. 채권 가격과 금리는 반대 방향으로 움직인다.",
+    "formula": "채권 가격 ↑ ↔ 금리 ↓ (역의 관계)",
+    "analogy": "정부나 기업에게 돈을 빌려주는 차용증. 이자를 받다가 만기에 원금을 돌려받는다.",
+    "related_concepts": ["금리", "기준금리", "주식시장"],
+    "skill_tree": "financial_markets",
+    "mastery_levels": [
+      { "level": 1, "label": "채권 정의",         "unlock_xp": 0   },
+      { "level": 2, "label": "국채·회사채 종류",  "unlock_xp": 90  },
+      { "level": 3, "label": "금리와 역관계",     "unlock_xp": 200 },
+      { "level": 4, "label": "신용등급과 스프레드","unlock_xp": 330 },
+      { "level": 5, "label": "채권시장과 경기",   "unlock_xp": 480 }
+    ]
+  },
+  {
+    "id": "stock_market",
+    "name": "주식시장",
+    "full_name": "주식시장(Stock Market)",
+    "source_page": 263,
+    "definition": "주식회사의 지분권을 표시하는 유가증권인 주식이 거래되는 시장",
+    "detail": "주식시장은 기업공개, 유상증자 등을 통해 주식이 새롭게 공급되는 발행시장과, 이미 발행된 주식이 매매되는 유통시장으로 나누어진다. 우리나라의 주식 유통시장에는 유가증권시장, 코스닥시장, 코넥스시장, K-OTC시장이 있다.",
+    "formula": null,
+    "analogy": "기업의 소유권을 잘게 나눠 사고팔 수 있는 시장. 기업이 잘 되면 주식 가격도 오른다.",
+    "related_concepts": ["채권", "금리", "GDP"],
+    "skill_tree": "financial_markets",
+    "mastery_levels": [
+      { "level": 1, "label": "주식시장 정의",      "unlock_xp": 0   },
+      { "level": 2, "label": "발행시장 vs 유통시장","unlock_xp": 80  },
+      { "level": 3, "label": "주가 결정 요인",     "unlock_xp": 180 },
+      { "level": 4, "label": "금리·경기와 관계",   "unlock_xp": 300 },
+      { "level": 5, "label": "국제 자본 흐름",     "unlock_xp": 450 }
+    ]
+  },
+  {
+    "id": "current_account",
+    "name": "경상수지",
+    "full_name": "경상수지(Current Account)",
+    "source_page": 14,
+    "definition": "재화나 서비스를 외국과 사고파는 거래(경상거래)의 결과로 나타나는 수지",
+    "detail": "경상수지는 상품수지, 서비스수지, 본원소득수지 및 이전소득수지로 구성된다. 경상수지 흑자는 그 나라가 외국에 대한 채권이 늘어났음을, 적자는 채무가 증가했음을 의미한다.",
+    "formula": "경상수지 = 상품수지 + 서비스수지 + 본원소득수지 + 이전소득수지",
+    "analogy": "나라 전체의 수입·지출 성적표. 흑자면 버는 것이 더 많고, 적자면 쓰는 것이 더 많다.",
+    "related_concepts": ["무역수지", "환율", "GDP"],
+    "skill_tree": "macro_fundamentals",
+    "mastery_levels": [
+      { "level": 1, "label": "경상수지 정의",      "unlock_xp": 0   },
+      { "level": 2, "label": "4가지 구성 항목",    "unlock_xp": 70  },
+      { "level": 3, "label": "흑자·적자의 의미",   "unlock_xp": 160 },
+      { "level": 4, "label": "환율에 미치는 영향", "unlock_xp": 270 },
+      { "level": 5, "label": "국제수지와 외환보유", "unlock_xp": 400 }
+    ]
+  },
+  {
+    "id": "trade_balance",
+    "name": "무역수지",
+    "full_name": "무역수지(Trade Balance)",
+    "source_page": 118,
+    "definition": "일정 기간 동안 상품의 수출액에서 수입액을 뺀 차액",
+    "detail": "무역수지는 경상수지를 구성하는 항목 중 하나로 상품수지와 같은 개념이다. 수출이 수입보다 많으면 무역수지 흑자, 반대이면 적자가 된다. 우리나라는 수출 주도형 경제구조를 갖고 있어 무역수지가 경제 전반에 미치는 영향이 크다.",
+    "formula": "무역수지 = 수출액 - 수입액",
+    "analogy": "해외에 판 것(수출)과 해외에서 산 것(수입)의 차이. 흑자면 더 많이 팔았다는 뜻.",
+    "related_concepts": ["경상수지", "환율", "GDP"],
+    "skill_tree": "macro_fundamentals",
+    "mastery_levels": [
+      { "level": 1, "label": "무역수지 정의",      "unlock_xp": 0   },
+      { "level": 2, "label": "수출입 구조 이해",   "unlock_xp": 60  },
+      { "level": 3, "label": "환율과의 관계",      "unlock_xp": 140 },
+      { "level": 4, "label": "경상수지와의 관계",  "unlock_xp": 240 },
+      { "level": 5, "label": "보호무역 vs 자유무역","unlock_xp": 360 }
+    ]
+  },
+  {
+    "id": "unemployment_rate",
+    "name": "실업률",
+    "full_name": "실업률(Unemployment Rate)",
+    "source_page": 180,
+    "definition": "경제활동인구 중 실업자가 차지하는 비율",
+    "detail": "고용상황을 파악하고자 할 경우에는 전체 인구보다는 경제적으로 생산활동이 가능한 인구가 더욱 중요한 의미를 가진다. 실업자는 매월 15일이 포함된 1주일 동안에 적극적으로 일자리를 구해보았으나 1시간 이상 일을 하지 못한 사람으로서 즉시 취업이 가능한 사람을 말한다.",
+    "formula": "실업률(%) = 실업자 수 / 경제활동인구 × 100",
+    "analogy": "일하고 싶은데 일자리를 못 찾는 사람들의 비율. 낮을수록 경제가 활발하다.",
+    "related_concepts": ["GDP", "인플레이션", "기준금리"],
+    "skill_tree": "macro_fundamentals",
+    "mastery_levels": [
+      { "level": 1, "label": "실업률 정의",         "unlock_xp": 0   },
+      { "level": 2, "label": "경제활동인구 개념",   "unlock_xp": 60  },
+      { "level": 3, "label": "고용보조지표",        "unlock_xp": 150 },
+      { "level": 4, "label": "필립스 곡선(물가와)", "unlock_xp": 260 },
+      { "level": 5, "label": "자연실업률",          "unlock_xp": 390 }
+    ]
+  },
+  {
+    "id": "money_supply",
+    "name": "통화량(M2)",
+    "full_name": "광의통화(M2, Broad Money)",
+    "source_page": 301,
+    "definition": "시중에 유통되는 통화의 총량으로, M1(협의통화)에 금융기관 예적금 등을 더한 광의의 통화 지표",
+    "detail": "통화지표는 M1, M2, Lf, L 등으로 구분된다. M2(광의통화)는 M1에 정기예적금, 시장형 금융상품, 실적배당형 금융상품 등을 더한 것으로, 중앙은행이 통화량 조절의 주요 지표로 사용한다. 통화량이 늘면 인플레이션이, 줄면 디플레이션이 발생할 수 있다.",
+    "formula": "M2 = 현금 + 요구불예금 + 저축성 예금 + 단기금융상품 등",
+    "analogy": "경제에 돌아다니는 돈의 총량. 너무 많으면 물가가 오르고(인플레이션), 너무 적으면 경기가 식는다.",
+    "related_concepts": ["기준금리", "인플레이션", "통화정책"],
+    "skill_tree": "macro_fundamentals",
+    "mastery_levels": [
+      { "level": 1, "label": "통화량 정의",        "unlock_xp": 0   },
+      { "level": 2, "label": "M1, M2, Lf 구분",   "unlock_xp": 70  },
+      { "level": 3, "label": "통화승수 원리",      "unlock_xp": 160 },
+      { "level": 4, "label": "물가와의 관계",      "unlock_xp": 270 },
+      { "level": 5, "label": "양적완화(QE)와 긴축","unlock_xp": 400 }
+    ]
+  }
+]
