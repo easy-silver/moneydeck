@@ -69,6 +69,7 @@ export interface Quest {
   narrative_intro: string
   difficulty: Difficulty
   steps: QuestStep[]
+  trial_steps?: TrialStep[]
   xp_reward: XPReward
   concept_card_id: string
   unlock_condition?: UnlockCondition
@@ -90,6 +91,22 @@ export interface ConceptCard {
   mastery_levels: MasteryLevel[]
 }
 
+export interface TrialStep {
+  id: string
+  goal: string
+  context?: string
+  question: string
+  choices: { id: string; text: string }[]
+  correct_id: string
+}
+
+export function calcStars(score: number): number {
+  if (score >= 5) return 3
+  if (score === 4) return 2
+  if (score === 3) return 1
+  return 0
+}
+
 export interface StepResult {
   step_id: string
   chosen_id: string
@@ -103,6 +120,9 @@ export interface QuestResult {
   havruta_turns?: HavrutaTurn[]
   conclusion?: string
   xp_earned: number
+  trial_completed?: boolean
+  trial_best_score?: number
+  trial_best_stars?: number
 }
 
 export interface UserProgress {

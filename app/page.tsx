@@ -5,10 +5,25 @@ import { useRouter } from 'next/navigation'
 import questsData from '@/data/quests.json'
 import { calcLevel, nextLevelInfo } from '@/lib/types'
 
+type QuestResultMeta = {
+  trial_completed?: boolean
+  trial_best_stars?: number
+  trial_best_score?: number
+}
+
+function StarDisplay({ stars }: { stars: number }) {
+  return (
+    <span style={{ fontSize: 14, color: '#c8940a', letterSpacing: 3 }}>
+      {Array.from({ length: 3 }, (_, i) => (i < stars ? '★' : '☆')).join('')}
+    </span>
+  )
+}
+
 export default function HomePage() {
   const router = useRouter()
-  const [xp, setXP] = useState(0)
+  const [xp, setXP]                     = useState(0)
   const [completedQuests, setCompletedQuests] = useState<string[]>([])
+  const [questResults, setQuestResults]  = useState<Record<string, QuestResultMeta>>({})
 
   useEffect(() => {
     const s = localStorage.getItem('moneydeck_progress')
@@ -17,11 +32,12 @@ export default function HomePage() {
     if (!p.play_style) { router.replace('/prologue'); return }
     setXP(p.xp ?? 0)
     setCompletedQuests(p.completed_quests ?? [])
+    setQuestResults(p.quest_results ?? {})
   }, [])
 
-  const currentLevel  = calcLevel(xp)
-  const next          = nextLevelInfo(xp)
-  const progressToNext = next
+  const currentLevel    = calcLevel(xp)
+  const next            = nextLevelInfo(xp)
+  const progressToNext  = next
     ? ((xp - currentLevel.xp) / (next.xp - currentLevel.xp)) * 100
     : 100
 
@@ -39,7 +55,6 @@ export default function HomePage() {
             <h1 className="rpg-serif" style={{ color: '#f5d06e', fontSize: 20, fontWeight: 700, letterSpacing: 2 }}>
               ✦ MoneyDeck ✦
             </h1>
-            {/* Level badge */}
             <div style={{
               background: '#2a1f0e', border: '1.5px solid #8b6914',
               borderRadius: 4, padding: '4px 12px', textAlign: 'right',
@@ -49,7 +64,6 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* XP bar */}
           {next && (
             <div>
               <div style={{ background: '#2a1f0e', borderRadius: 2, height: 5, overflow: 'hidden' }}>
@@ -76,13 +90,17 @@ export default function HomePage() {
 
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {questsData.quests.map((quest, idx) => {
-            const done = completedQuests.includes(quest.id)
+            const done   = completedQuests.includes(quest.id)
             const locked =
               quest.unlock_condition?.type === 'required_quest' &&
               !completedQuests.includes(quest.unlock_condition.required_quest_id)
-            const maxXP =
+            const maxXP  =
               quest.steps.reduce((s, step) => s + step.xp, 0) +
               quest.xp_reward.perfect_score
+            const hasTrial = !!(quest as any).trial_steps?.length
+            const meta: QuestResultMeta = questResults[quest.id] ?? {}
+            const stars  = meta.trial_best_stars ?? 0
+            const trialDone = !!meta.trial_completed
 
             if (locked) {
               return (
@@ -104,38 +122,77 @@ export default function HomePage() {
             }
 
             return (
-              <a key={quest.id} href={`/quest/${quest.id}`} style={{ textDecoration: 'none' }}>
-                <div style={{
-                  display: 'flex', alignItems: 'center', gap: 12,
-                  background: '#2a1f0e',
-                  border: `1.5px solid ${done ? '#4db89e' : '#8b6914'}`,
-                  borderRadius: 4, padding: '12px 14px',
-                  transition: 'background 0.15s, border-color 0.15s',
-                }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLElement).style.background = '#3a2a0e'
-                    if (!done) (e.currentTarget as HTMLElement).style.borderColor = '#f5d06e'
+              <div key={quest.id} style={{
+                background: '#2a1f0e',
+                border: `1.5px solid ${done ? '#4db89e' : '#8b6914'}`,
+                borderRadius: 4,
+                overflow: 'hidden',
+              }}>
+                <a href={`/quest/${quest.id}`} style={{ textDecoration: 'none', display: 'block' }}>
+                  <div style={{
+                    display: 'flex', alignItems: 'center', gap: 12,
+                    padding: '12px 14px',
+                    transition: 'background 0.15s',
                   }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLElement).style.background = '#2a1f0e'
-                    if (!done) (e.currentTarget as HTMLElement).style.borderColor = '#8b6914'
-                  }}
-                >
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <p style={{ color: '#5a4020', fontSize: 10, marginBottom: 3 }}>
-                      #{String(idx + 1).padStart(2, '0')}
-                    </p>
-                    <p style={{ color: '#f5e4b0', fontWeight: 700, fontSize: 13 }}>{quest.title}</p>
-                    <p style={{ color: '#9a8060', fontSize: 11, marginTop: 2 }}>
-                      {done ? '완료됨' : `${quest.steps.length}단계 · 최대 +${maxXP} XP`}
-                    </p>
+                    onMouseEnter={(e) => (e.currentTarget as HTMLElement).style.background = '#3a2a0e'}
+                    onMouseLeave={(e) => (e.currentTarget as HTMLElement).style.background = 'transparent'}
+                  >
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <p style={{ color: '#5a4020', fontSize: 10, marginBottom: 3 }}>
+                        #{String(idx + 1).padStart(2, '0')}
+                      </p>
+                      <p style={{ color: '#f5e4b0', fontWeight: 700, fontSize: 13 }}>{quest.title}</p>
+
+                      {/* Star rating row */}
+                      {done && hasTrial && (
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 4 }}>
+                          <StarDisplay stars={stars} />
+                          {!trialDone && (
+                            <span style={{ color: '#5a4020', fontSize: 10 }}>시험 미응시</span>
+                          )}
+                        </div>
+                      )}
+
+                      {!done && (
+                        <p style={{ color: '#9a8060', fontSize: 11, marginTop: 2 }}>
+                          {quest.steps.length}단계 · 최대 +{maxXP} XP
+                        </p>
+                      )}
+                    </div>
+                    {done
+                      ? <span style={{ color: '#4db89e', fontSize: 12, fontWeight: 700, flexShrink: 0 }}>✦ 완료</span>
+                      : <span style={{ color: '#c8940a', fontSize: 12, fontWeight: 700, flexShrink: 0 }}>시작 →</span>
+                    }
                   </div>
-                  {done
-                    ? <span style={{ color: '#4db89e', fontSize: 12, fontWeight: 700, flexShrink: 0 }}>✦ 완료</span>
-                    : <span style={{ color: '#c8940a', fontSize: 12, fontWeight: 700, flexShrink: 0 }}>시작 →</span>
-                  }
-                </div>
-              </a>
+                </a>
+
+                {/* Retry trial button */}
+                {done && hasTrial && (
+                  <div style={{
+                    borderTop: '1px solid #3a2a08',
+                    padding: '8px 14px',
+                    display: 'flex', alignItems: 'center', justifyContent: 'space-between',
+                  }}>
+                    <span style={{ color: '#5a4020', fontSize: 10 }}>
+                      {trialDone ? `최고 기록 ${meta.trial_best_score ?? 0} / ${(quest as any).trial_steps?.length ?? 5}점` : '시험 미응시'}
+                    </span>
+                    <a
+                      href={`/quest/${quest.id}?retry_trial=1`}
+                      style={{ textDecoration: 'none' }}
+                    >
+                      <button style={{
+                        background: 'transparent',
+                        border: '1px solid #8b6914',
+                        borderRadius: 3, padding: '3px 10px',
+                        color: '#c8940a', fontSize: 11, fontWeight: 700,
+                        cursor: 'pointer',
+                      }}>
+                        ★ {trialDone ? '재도전' : '시험 보기'}
+                      </button>
+                    </a>
+                  </div>
+                )}
+              </div>
             )
           })}
         </div>

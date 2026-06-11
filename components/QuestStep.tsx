@@ -41,7 +41,7 @@ function ContextBlock({ text }: { text: string }) {
       borderRadius: '0 4px 4px 0',
       padding: '10px 14px',
     }}>
-      <p style={{ color: '#9a8060', fontSize: 13, lineHeight: 1.7, fontStyle: 'italic' }}>{text}</p>
+      <p style={{ color: '#9a8060', fontSize: 13, lineHeight: 1.7, fontStyle: 'italic', whiteSpace: 'pre-line' }}>{text}</p>
     </div>
   )
 }
@@ -147,9 +147,9 @@ function MultipleChoiceView({ step, onComplete }: { step: QuestStepType; onCompl
 }
 
 function ScenarioChoiceView({ step, onComplete }: { step: QuestStepType; onComplete: Props['onComplete'] }) {
-  const [selected, setSelected] = useState<string | null>(null)
-  const answered = selected !== null
-  const outcome = selected ? step.outcome_by_choice?.[selected] : undefined
+  const [selected, setSelected]   = useState<string | null>(null)
+  const [submitted, setSubmitted] = useState(false)
+  const outcome = submitted && selected ? step.outcome_by_choice?.[selected] : undefined
 
   return (
     <div className="animate-fade-in-up" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -165,7 +165,7 @@ function ScenarioChoiceView({ step, onComplete }: { step: QuestStepType; onCompl
         {step.choices?.map((choice, idx) => (
           <button
             key={choice.id}
-            onClick={() => !answered && setSelected(choice.id)}
+            onClick={() => !submitted && setSelected(choice.id)}
             style={{
               width: '100%',
               textAlign: 'left',
@@ -174,14 +174,12 @@ function ScenarioChoiceView({ step, onComplete }: { step: QuestStepType; onCompl
               display: 'flex',
               alignItems: 'flex-start',
               gap: 10,
-              background: answered
-                ? choice.id === selected ? '#3a2a0e' : '#2a1f0e'
-                : '#2a1f0e',
-              border: answered
-                ? choice.id === selected ? '1.5px solid #c8940a' : '1.5px solid #3a2a08'
-                : '1.5px solid #8b6914',
-              opacity: answered && choice.id !== selected ? 0.4 : 1,
-              cursor: answered ? 'default' : 'pointer',
+              background: choice.id === selected ? '#3a2a0e' : '#2a1f0e',
+              border: choice.id === selected
+                ? '1.5px solid #c8940a'
+                : submitted ? '1.5px solid #3a2a08' : '1.5px solid #8b6914',
+              opacity: submitted && choice.id !== selected ? 0.4 : 1,
+              cursor: submitted ? 'default' : 'pointer',
               transition: 'background 0.15s, border-color 0.15s',
             }}
           >
@@ -200,7 +198,22 @@ function ScenarioChoiceView({ step, onComplete }: { step: QuestStepType; onCompl
         ))}
       </div>
 
-      {answered && outcome && (
+      {!submitted && (
+        <button
+          onClick={() => selected && setSubmitted(true)}
+          className="rpg-btn-cta"
+          style={{
+            width: '100%', padding: '12px 0', fontSize: 14,
+            opacity: selected ? 1 : 0.35,
+            cursor: selected ? 'pointer' : 'default',
+          }}
+          disabled={!selected}
+        >
+          제출하기
+        </button>
+      )}
+
+      {submitted && outcome && (
         <div className="animate-fade-in-up" style={{
           background: '#241a0b',
           borderLeft: '3px solid #c8940a',
@@ -212,7 +225,7 @@ function ScenarioChoiceView({ step, onComplete }: { step: QuestStepType; onCompl
         </div>
       )}
 
-      {answered && (
+      {submitted && (
         <button
           onClick={() => onComplete(step.xp, selected ?? undefined)}
           className="rpg-btn-cta"

@@ -60,8 +60,26 @@ export function useProgress() {
     put({ ...get(), play_style: style })
   }
 
+  const saveTrialResult = (questId: string, score: number, stars: number) => {
+    const p = get()
+    const prev = p.quest_results[questId] ?? {}
+    const prevBest = prev.trial_best_score ?? -1
+    put({
+      ...p,
+      quest_results: {
+        ...p.quest_results,
+        [questId]: {
+          ...prev,
+          trial_completed: true,
+          trial_best_score: Math.max(score, prevBest),
+          trial_best_stars: Math.max(stars, prev.trial_best_stars ?? 0),
+        },
+      },
+    })
+  }
+
   const getProgress = () => get()
   const isQuestCompleted = (questId: string) => get().completed_quests.includes(questId)
 
-  return { addXP, saveQuestResult, unlockCard, setPlayStyle, getProgress, isQuestCompleted }
+  return { addXP, saveQuestResult, unlockCard, setPlayStyle, getProgress, isQuestCompleted, saveTrialResult }
 }
