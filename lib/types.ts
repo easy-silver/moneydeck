@@ -101,9 +101,9 @@ export interface TrialStep {
 }
 
 export function calcStars(score: number): number {
-  if (score >= 5) return 3
-  if (score === 4) return 2
-  if (score === 3) return 1
+  if (score >= 3) return 3
+  if (score === 2) return 2
+  if (score === 1) return 1
   return 0
 }
 

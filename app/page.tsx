@@ -176,20 +176,22 @@ export default function HomePage() {
                     <span style={{ color: '#5a4020', fontSize: 10 }}>
                       {trialDone ? `최고 기록 ${meta.trial_best_score ?? 0} / ${(quest as any).trial_steps?.length ?? 5}점` : '시험 미응시'}
                     </span>
-                    <a
-                      href={`/quest/${quest.id}?retry_trial=1`}
-                      style={{ textDecoration: 'none' }}
-                    >
-                      <button style={{
-                        background: 'transparent',
-                        border: '1px solid #8b6914',
-                        borderRadius: 3, padding: '3px 10px',
-                        color: '#c8940a', fontSize: 11, fontWeight: 700,
-                        cursor: 'pointer',
-                      }}>
-                        ★ {trialDone ? '재도전' : '시험 보기'}
-                      </button>
-                    </a>
+                    {stars < 3 && (
+                      <a
+                        href={`/quest/${quest.id}?retry_trial=1`}
+                        style={{ textDecoration: 'none' }}
+                      >
+                        <button style={{
+                          background: 'transparent',
+                          border: '1px solid #8b6914',
+                          borderRadius: 3, padding: '3px 10px',
+                          color: '#c8940a', fontSize: 11, fontWeight: 700,
+                          cursor: 'pointer',
+                        }}>
+                          ★ {trialDone ? '재도전' : '시험 보기'}
+                        </button>
+                      </a>
+                    )}
                   </div>
                 )}
               </div>
